@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Basic Chat App</h1>
+    <div id="login">
+        <input type="text" placeholder="username" id="username">
+        <button onclick="join()">Join</button>
+    </div>   
+    
+    <div id="main" style= "display: none;" >
+        <h3>Users: <span id="users" >Shaan</span> </h3>
+    </div>
+    
+</body>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+
+  function join(){
+    document.getElementById("login").style.display = "none"
+    document.getElementById("main").style.display = "block"
+    const username =  document.getElementById("username").value
+    socket.emit("join",username)
+    console.log(username)
+  }
+
+  socket.on("users",(users)=>{
+    document.getElementById("users").textContent = users
+  })
+
+
+</script>
+</html>
